@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estadística con Pictogramas 🌟</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="app-title">⚽ Estadística con Pictogramas</span>
+      <span class="grade-tag">2° Grado</span>
+    </div>
+    <div class="score-box">
+      <span class="score-label">Aciertos</span>
+      <span class="score-value" id="scoreDisplay">0</span>
+      <div class="badges-row" id="badgesRow"></div>
+    </div>
+    <div class="stars-box">
+      <span class="score-label">Estrellas</span>
+      <span class="stars-value" id="starsDisplay">0</span>
+      <span class="stars-icon">⭐</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="layout-grid">
+
+      <!-- LEFT COLUMN: PROBLEM + CHART -->
+      <div class="left-col">
+        <!-- PROBLEM CARD -->
+        <section class="problem-card" id="problemCard">
+          <div class="problem-number" id="problemNumber">Problema 1 de 5</div>
+          <div class="problem-text" id="problemText"></div>
+        </section>
+
+        <!-- CHART AREA -->
+        <section class="chart-section">
+          <div class="chart-title" id="chartTitle"></div>
+          <div class="chart-legend">
+            <span class="legend-icon" id="legendIcon">⚽</span>
+            <span class="legend-text" id="legendText">Cada pelota = <strong>1 gol</strong></span>
+          </div>
+          <div class="chart-table" id="chartTable"></div>
+        </section>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-row">
+          <button class="btn-check" id="btnCheck" onclick="checkAnswer()">
+            ✅ Comprobar
+          </button>
+        </div>
+
+        <!-- FEEDBACK -->
+        <div class="feedback-box hidden" id="feedbackBox"></div>
+      </div>
+
+      <!-- RIGHT COLUMN: COMPREHENSION QUESTIONS -->
+      <div class="right-col">
+        <section class="comprehension-section hidden" id="comprehensionSection"></section>
+
+        <!-- NEXT BUTTON -->
+        <div class="action-row">
+          <button class="btn-next hidden" id="btnNext" onclick="nextProblem()">
+            ➡️ Siguiente
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- FINAL SCREEN -->
+  <div class="final-screen hidden" id="finalScreen">
+    <div class="final-card">
+      <div class="final-emoji" id="finalEmoji"></div>
+      <div class="final-title">¡Terminaste!</div>
+      <div class="final-score" id="finalScore"></div>
+      <div class="final-stars" id="finalStars"></div>
+      <div class="final-badges" id="finalBadges"></div>
+      <button class="btn-restart" onclick="restartGame()">🔄 Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
